@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package iim;
+
+message IterationStatusRequest {
+    int32 id = 1;
+}
+
+message IterationStatusResponse {
+    int32 status = 1;
+}
+
+service IIM {
+    rpc GetStatus(IterationStatusRequest) returns (IterationStatusResponse) {}
+}
