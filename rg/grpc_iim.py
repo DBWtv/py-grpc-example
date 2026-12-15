@@ -4,7 +4,7 @@ import time
 import grpc
 from google.protobuf.json_format import MessageToDict
 
-from pb.iim_pb2 import IterationStatusRequest
+from pb.iim_pb2 import IterationStatusRequest, LogItemsRequest
 from pb.iim_pb2_grpc import IIMStub
 
 logger = logging.getLogger("rg.grpc")
@@ -47,3 +47,27 @@ class IIMClient(object):
             return {
                 "iim_status": rpc_error.details()
             }
+
+    def log_items(self) -> int:
+        req = LogItemsRequest(items=[])
+        started = time.perf_counter()
+        count = 0
+        batch = []
+        try:
+            for resp in self.stub.LogItems(req):
+                batch.append(resp.item)
+                count += 1
+                if len(batch) == 1000:
+                    logger.info("grpc LogItems batch=%s last_item=%s", count // 1000, batch[-1])
+                    batch = []
+            if batch:
+                logger.info("grpc LogItems tail=%s last_item=%s", len(batch), batch[-1])
+            logger.info(
+                "grpc LogItems done count=%s duration_ms=%.3f",
+                count,
+                (time.perf_counter() - started) * 1000,
+            )
+            return count
+        except grpc.RpcError:
+            logger.exception("grpc LogItems failed count=%s", count)
+            return count

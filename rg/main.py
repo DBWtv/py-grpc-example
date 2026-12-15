@@ -5,7 +5,7 @@ import time
 
 import uvicorn
 from fastapi import FastAPI
-from schema import Nodes
+from schema import ItemsPayload, Nodes
 from db import get_rows, gt_status
 from grpc_iim import IIMClient
 
@@ -66,6 +66,19 @@ async def get_nodes(id: int) -> Iterable[Nodes]:
         status,
     )
     return nd
+
+
+@app.post("/log-items")
+async def log_items():
+    started = time.perf_counter()
+    count = IIMClient().log_items()
+    body = {"status": "Ok"}
+    logger.info(
+        "handler /log-items duration_ms=%.3f count=%s",
+        (time.perf_counter() - started) * 1000,
+        count,
+    )
+    return body
 
 if __name__ == '__main__':
     uvicorn.run(

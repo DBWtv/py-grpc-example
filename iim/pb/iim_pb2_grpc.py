@@ -39,12 +39,23 @@ class IIMStub:
                 request_serializer=iim__pb2.IterationStatusRequest.SerializeToString,
                 response_deserializer=iim__pb2.IterationStatusResponse.FromString,
                 _registered_method=True)
+        self.LogItems = channel.unary_stream(
+                '/iim.IIM/LogItems',
+                request_serializer=iim__pb2.LogItemsRequest.SerializeToString,
+                response_deserializer=iim__pb2.LogItemsResponse.FromString,
+                _registered_method=True)
 
 
 class IIMServicer:
     """Missing associated documentation comment in .proto file."""
 
     def GetStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def LogItems(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -57,6 +68,11 @@ def add_IIMServicer_to_server(servicer, server):
                     servicer.GetStatus,
                     request_deserializer=iim__pb2.IterationStatusRequest.FromString,
                     response_serializer=iim__pb2.IterationStatusResponse.SerializeToString,
+            ),
+            'LogItems': grpc.unary_stream_rpc_method_handler(
+                    servicer.LogItems,
+                    request_deserializer=iim__pb2.LogItemsRequest.FromString,
+                    response_serializer=iim__pb2.LogItemsResponse.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -86,6 +102,33 @@ class IIM:
             '/iim.IIM/GetStatus',
             iim__pb2.IterationStatusRequest.SerializeToString,
             iim__pb2.IterationStatusResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def LogItems(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_stream(
+            request,
+            target,
+            '/iim.IIM/LogItems',
+            iim__pb2.LogItemsRequest.SerializeToString,
+            iim__pb2.LogItemsResponse.FromString,
             options,
             channel_credentials,
             insecure,

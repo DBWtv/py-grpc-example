@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\tiim.proto\x12\x03iim\"$\n\x16IterationStatusRequest\x12\n\n\x02id\x18\x01 \x01(\x05\")\n\x17IterationStatusResponse\x12\x0e\n\x06status\x18\x01 \x01(\x05\x32O\n\x03IIM\x12H\n\tGetStatus\x12\x1b.iim.IterationStatusRequest\x1a\x1c.iim.IterationStatusResponse\"\x00\x62\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\tiim.proto\x12\x03iim\"$\n\x16IterationStatusRequest\x12\n\n\x02id\x18\x01 \x01(\x05\")\n\x17IterationStatusResponse\x12\x0e\n\x06status\x18\x01 \x01(\x05\" \n\x0fLogItemsRequest\x12\r\n\x05items\x18\x01 \x03(\t\" \n\x10LogItemsResponse\x12\x0c\n\x04item\x18\x01 \x01(\t2\x8c\x01\n\x03IIM\x12H\n\tGetStatus\x12\x1b.iim.IterationStatusRequest\x1a\x1c.iim.IterationStatusResponse\"\x00\x12;\n\x08LogItems\x12\x14.iim.LogItemsRequest\x1a\x15.iim.LogItemsResponse\"\x00\x30\x01\x62\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,6 +35,10 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_ITERATIONSTATUSREQUEST']._serialized_end=54
   _globals['_ITERATIONSTATUSRESPONSE']._serialized_start=56
   _globals['_ITERATIONSTATUSRESPONSE']._serialized_end=97
-  _globals['_IIM']._serialized_start=99
-  _globals['_IIM']._serialized_end=178
+  _globals['_LOGITEMSREQUEST']._serialized_start=99
+  _globals['_LOGITEMSREQUEST']._serialized_end=131
+  _globals['_LOGITEMSRESPONSE']._serialized_start=133
+  _globals['_LOGITEMSRESPONSE']._serialized_end=165
+  _globals['_IIM']._serialized_start=168
+  _globals['_IIM']._serialized_end=308
 # @@protoc_insertion_point(module_scope)
